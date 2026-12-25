@@ -139,7 +139,7 @@ export function bindMobile(book: HTMLElement, rail: HTMLElement) {
         scale: 0.9,
         filter: "brightness(0.45)",
         ease: "none",
-        scrollTrigger: { trigger: next, start: "top bottom", end: "top top", scrub: true },
+        scrollTrigger: { trigger: next, start: "top 50%", end: "top top", scrub: true },
       })
   })
 
