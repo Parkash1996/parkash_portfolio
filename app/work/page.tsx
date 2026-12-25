@@ -4,6 +4,8 @@ import { projects, filters, readFilter } from "@/content/projects"
 import { copy } from "@/content/site"
 import { Preview } from "@/components/frame/Screen"
 import { Icon } from "@/components/ui/Icons"
+import { meta } from "@/lib/seo"
+export const metadata = meta("/work", copy.work, copy.workIntro)
 export default async function Work({
   searchParams,
 }: {

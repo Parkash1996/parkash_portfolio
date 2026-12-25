@@ -5,6 +5,8 @@ import { skills, education } from "@/content/experience"
 
 import { Tech } from "@/components/sections/Projects"
 import { Icon, Orbit } from "@/components/ui/Icons"
+import { meta } from "@/lib/seo"
+export const metadata = meta("/about", copy.about, person.intro)
 export default function About() {
   const cv = "/parkash-pathania-resume.pdf"
   return (

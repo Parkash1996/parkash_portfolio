@@ -46,6 +46,8 @@ export const copy = {
   localTime: "Mohali, India",
   top: "Back to top",
   work: "Work",
+  workIntro:
+    "Explore Parkash Pathania’s frontend development, WordPress websites and Shopify stores.",
   filter: "Filter work",
   next: "Next project",
   visit: "Visit website",

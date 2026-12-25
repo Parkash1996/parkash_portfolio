@@ -1,3 +1,5 @@
+import { mailConfig } from "@/lib/env"
+import { ContactForm } from "./ContactForm"
 import { person, copy } from "@/content/site"
 import { Icon, Flower } from "@/components/ui/Icons"
 import { ContactTools, Clock } from "./ContactTools"
@@ -26,6 +28,7 @@ export function Contact() {
             {s.label}
           </a>
         ))}
+        {mailConfig() && <ContactForm />}
         <div className="footer-row">
           <Flower />
           <Clock />

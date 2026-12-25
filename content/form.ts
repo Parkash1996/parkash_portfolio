@@ -1,0 +1,21 @@
+export const projectTypes = ["Shopify", "WordPress", "Landing page", "Other"] as const
+export const form = {
+  name: "Name",
+  email: "Email",
+  project: "Project type",
+  message: "Message",
+  website: "Leave this empty",
+  choose: "Choose a project type",
+  invalidName: "Enter your name using 2 to 100 characters.",
+  invalidEmail: "Enter a valid email address.",
+  invalidProject: "Choose a project type.",
+  invalidMessage: "Write between 10 and 5,000 characters.",
+  submit: "Send message",
+  pending: "Sending…",
+  failure: "Your message couldn’t be sent. Please try again or email me directly.",
+  success: "Thanks. Your message was sent.",
+  validation: "Please check the highlighted fields.",
+  early: "Please wait a moment before sending.",
+  limited: "Too many attempts. Please try again in a few minutes.",
+  subject: "Portfolio enquiry",
+}

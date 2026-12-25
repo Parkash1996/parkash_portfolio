@@ -3,6 +3,8 @@ import { Header } from "@/components/ui/Header"
 import { Contact } from "@/components/sections/Contact"
 import { copy } from "@/content/site"
 import { Shell } from "@/components/motion/Shell"
+import { siteURL } from "@/lib/env"
+export const metadata = { metadataBase: siteURL }
 import "./globals.css"
 import "./hero.css"
 import "./work.css"

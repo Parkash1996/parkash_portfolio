@@ -5,6 +5,13 @@ import { copy } from "@/content/site"
 import { Tech } from "@/components/sections/Projects"
 import { Preview, Screen } from "@/components/frame/Screen"
 import { Icon } from "@/components/ui/Icons"
+import { meta, structured } from "@/lib/seo"
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const project = featured.find((p) => p.slug === slug)
+  if (!project) notFound()
+  return meta("/work/" + slug, project.name, project.summary)
+}
 export function generateStaticParams() {
   return featured.map(({ slug }) => ({ slug }))
 }
@@ -17,6 +24,10 @@ export default async function Study({ params }: { params: Promise<{ slug: string
   const next = featured[(index + 1) % featured.length]
   return (
     <article className="wrap page study">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: structured(project) }}
+      />
       <h1>{project.name}</h1>
       <Preview project={project} eager />
       <div className="details grid-page">
