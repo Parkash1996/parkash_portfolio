@@ -6,7 +6,6 @@ export function enter(book: HTMLElement, safe: Safe) {
   let skip = !!(location.hash || window.scrollY)
   try {
     skip ||= sessionStorage.getItem("folio-open") === "1"
-    sessionStorage.setItem("folio-open", "1")
   } catch {
     skip = true
   }
@@ -41,6 +40,11 @@ export function enter(book: HTMLElement, safe: Safe) {
       2.4,
     )
     .set(curtain, { display: "none" })
+    .call(() => {
+      try {
+        sessionStorage.setItem("folio-open", "1")
+      } catch {}
+    })
   const skipOpening = safe(() => {
     if (tl.progress() < 1) tl.progress(1)
   })

@@ -5,6 +5,7 @@ import { gsap, media, ScrollTrigger, useGSAP } from "@/lib/gsap"
 import { useTransitions } from "./useTransitions"
 import { bindBook, horizontal, openChapter } from "./book"
 import { enter } from "./opening"
+import { bindMobile, vertical } from "./mobile"
 import { Pattern } from "@/components/stitch/Pattern"
 
 export function Shell({ children }: { children: React.ReactNode }) {
@@ -22,6 +23,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
       if (book) {
         mm.add(horizontal, () => bindBook(book, rail))
         mm.add(horizontal, () => enter(book, safe))
+        mm.add(vertical, () => bindMobile(book, rail))
+        mm.add(vertical, () => enter(book, safe))
       }
       const column = safe((event: Event) => {
         if (!(event.target instanceof HTMLTableCellElement)) return

@@ -355,3 +355,139 @@
     transform: scaleX(0.75);
   }
 }
+
+/* Phones: the side rail becomes a slim top bar, as in the reference. */
+@media (max-width: 760px) {
+  :root {
+    --bar: 52px;
+  }
+  main {
+    margin-left: 0;
+  }
+  .rail {
+    width: 100%;
+    height: var(--bar);
+    flex-direction: row;
+    justify-content: space-between;
+    padding-left: var(--gutter);
+    border-right: 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  }
+  .rail > .edition-mark,
+  .rail > .year-mark {
+    display: none;
+  }
+  .rail .brand {
+    order: -1;
+    position: static;
+    writing-mode: horizontal-tb;
+    transform: none;
+    width: auto;
+    font-size: 17px;
+  }
+  .rail .menu-toggle {
+    width: var(--bar);
+    height: var(--bar);
+    border-bottom: 0;
+  }
+  .rail-progress {
+    inset: auto 0 -1px 0;
+    width: auto;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .rail dialog nav {
+    margin-left: 0;
+    border-left: 0;
+  }
+  .book .panel {
+    padding-top: calc(var(--bar) + var(--foot));
+  }
+  .book .panel.wall {
+    padding-top: var(--bar);
+  }
+  .giant {
+    top: calc(var(--bar) + var(--foot));
+  }
+  [id] {
+    scroll-margin-top: var(--bar);
+  }
+}
+
+/* The opening counter also plays on touch screens. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-width: 959px) {
+  .opening {
+    display: block;
+    z-index: 13;
+    position: fixed;
+  }
+  .rolling-year {
+    top: auto;
+    bottom: calc(var(--foot) + 3.2svh);
+    font-size: 27vw;
+  }
+  .opening-caption {
+    top: calc(var(--bar, 0px) + var(--foot));
+    bottom: auto;
+    left: var(--gutter);
+    right: auto;
+    font-size: var(--small);
+  }
+}
+
+/* Layout that only exists while the vertical motion runs. */
+.book[data-motion="mobile"] .wall {
+  position: relative;
+  height: 100svh;
+  min-height: 0;
+  padding: var(--bar) 0 0;
+  display: block;
+  overflow: hidden;
+}
+.book[data-motion="mobile"] .wall h2 {
+  position: absolute;
+  inset: var(--bar, 0px) 0 0;
+  z-index: 2;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  font-size: 22vw;
+  line-height: 0.9;
+  transform: none;
+  pointer-events: none;
+}
+.book[data-motion="mobile"] .mosaic {
+  position: absolute;
+  inset: var(--bar, 0px) 0 0;
+  display: grid;
+  place-items: center;
+}
+.book[data-motion="mobile"] .tiles-grid {
+  width: 150%;
+  margin: 0;
+  aspect-ratio: 0.82;
+  height: auto;
+}
+.book[data-motion="mobile"] .practice {
+  overflow: visible;
+}
+.book[data-motion="mobile"] .service {
+  position: sticky;
+  top: var(--bar, 0px);
+  min-height: calc(100svh - var(--bar, 0px));
+  background: #2b2826;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+.book[data-motion="mobile"] .employer-list a {
+  color: color-mix(in srgb, currentColor 38%, transparent);
+  transition: color 0.35s;
+}
+.book[data-motion="mobile"] .employer-list a.is-active {
+  color: inherit;
+}
+.rail:is([data-tone="selection"], [data-tone="employers"]) {
+  background: var(--sheet);
+  color: var(--ink);
+}
