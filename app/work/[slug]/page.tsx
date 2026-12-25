@@ -6,12 +6,13 @@ import { Tech } from "@/components/sections/Projects"
 import { Resize } from "@/components/frame/Resize"
 import { Preview, Screen } from "@/components/frame/Screen"
 import { Icon } from "@/components/ui/Icons"
-import { meta, structured } from "@/lib/seo"
+import { services } from "@/content/services"
+import { meta, studyData } from "@/lib/seo"
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const project = featured.find((p) => p.slug === slug)
   if (!project) notFound()
-  return meta("/work/" + slug, project.name, project.summary)
+  return meta("/work/" + slug, project.study.title, project.study.description)
 }
 export function generateStaticParams() {
   return featured.map(({ slug }) => ({ slug }))
@@ -23,20 +24,26 @@ export default async function Study({ params }: { params: Promise<{ slug: string
   const project = featured[index]
   if (!project) notFound()
   const next = featured[(index + 1) % featured.length]
+  const { study } = project
+  const service = services.find((s) => s.slug === study.service)!
+  const related = featured.find((p) => p.slug === study.related)!
   return (
     <article className="wrap page study">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: structured(project) }}
+        dangerouslySetInnerHTML={{ __html: studyData(project) }}
       />
-      <h1>{project.name}</h1>
+      <h1>{study.h1}</h1>
+      <p className="lead">{study.intro}</p>
       <Resize>
         <Preview project={project} eager dual />
       </Resize>
       <div className="details grid-page">
         <section>
           <h2>{copy.overview}</h2>
-          <p>{project.summary}</p>
+          {study.project.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
           {project.url && (
             <a
               className="text-link arrow"
@@ -52,6 +59,7 @@ export default async function Study({ params }: { params: Promise<{ slug: string
         <div>
           <section>
             <h2>{copy.contribution}</h2>
+            <p>{study.worked}</p>
             <ul className="bullets">
               {project.work.map((item) => (
                 <li key={item}>{item}</li>
@@ -60,7 +68,21 @@ export default async function Study({ params }: { params: Promise<{ slug: string
           </section>
           <section>
             <h2>{copy.tech}</h2>
+            <p>{study.tech}</p>
             <Tech items={project.technologies} />
+          </section>
+          <section>
+            <h2>{copy.relatedService}</h2>
+            <p>
+              <Link className="text-link" href={"/services/" + service.slug}>
+                {service.h1}
+              </Link>
+            </p>
+            <p>
+              <Link className="text-link" href={"/work/" + related.slug}>
+                {related.study.h1}
+              </Link>
+            </p>
           </section>
         </div>
       </div>

@@ -1,20 +1,39 @@
 import Link from "next/link"
 import Image from "next/image"
-import { edition, services } from "@/content/folio"
+import { edition } from "@/content/folio"
+import { services } from "@/content/services"
 import { jobs } from "@/content/experience"
 import { person } from "@/content/site"
 import { Clock } from "./ContactTools"
 import { Icon } from "../ui/Icons"
 
-export function Title({ lines, heading = false }: { lines: string[]; heading?: boolean }) {
+// Lines are split for the mask animation; the spaces between them stay in the
+// HTML so the heading reads as a sentence to search engines and screen readers.
+export function Title({
+  lines,
+  heading = false,
+  sub,
+}: {
+  lines: string[]
+  heading?: boolean
+  sub?: string
+}) {
   const Tag = heading ? "h1" : "h2"
+  const label = lines.join(" ") + (sub ? ", " + sub : "")
   return (
-    <Tag className="giant" aria-label={lines.join(" ")}>
-      {lines.map((line) => (
+    <Tag className="giant" aria-label={label}>
+      {lines.map((line, i) => (
         <span className="line-mask" key={line}>
           <span>{line}</span>
+          {i < lines.length - 1 && " "}
         </span>
       ))}
+      {sub && (
+        <span className="h1-sub">
+          <span className="sr-only">, </span>
+          {sub}
+        </span>
+      )}
     </Tag>
   )
 }
@@ -36,7 +55,7 @@ export function Cover() {
         <span className="opening-caption">{edition.loading}</span>
         <div className="load-rule" />
       </div>
-      <Title lines={person.name.split(" ")} heading />
+      <Title lines={person.name.split(" ")} heading sub={edition.role} />
       <p className="cover-role">{edition.hero}</p>
       <div className="location">
         <Clock />
@@ -59,7 +78,7 @@ export function Portrait() {
         src="/portrait.png"
         width={1080}
         height={1220}
-        alt={person.name}
+        alt="Parkash Pathania, web designer in Mohali"
         sizes="(max-width:760px) 85vw,40vw"
       />
     </div>
@@ -77,6 +96,7 @@ export function Introduction() {
       <div className="right-column">
         <span className="micro">{edition.intro}</span>
         <p className="statement">{edition.bio}</p>
+        <p className="intro-more">{edition.bioMore}</p>
         <Portrait />
         <Link className="more-link" href="/about">
           {edition.about}
@@ -96,11 +116,11 @@ export function Practice() {
           <p className="statement">{person.headline}</p>
         </div>
       </div>
-      {services.map(({ name, description, slug, view }, i) => (
-        <Link href={"/work/" + slug} className="service" key={name}>
+      {services.map(({ name, card, slug, image: { slug: shot, view } }, i) => (
+        <Link href={"/services/" + slug} className="service" key={name}>
           <div aria-hidden="true" className={"service-art " + view + "-art"}>
             <Image
-              src={`/work/${slug}/${view}.webp`}
+              src={`/work/${shot}/${view}.webp`}
               alt=""
               width={view === "mobile" ? 390 : 1440}
               height={view === "mobile" ? 844 : 900}
@@ -111,7 +131,7 @@ export function Practice() {
             {String(i + 1).padStart(2, "0")}
           </span>
           <h3>{name}</h3>
-          <p>{description}</p>
+          <p>{card}</p>
         </Link>
       ))}
     </section>

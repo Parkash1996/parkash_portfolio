@@ -2,8 +2,8 @@ import { Cover, Introduction, Practice, Employers } from "@/components/sections/
 import { ProjectWall, Selected } from "@/components/sections/Projects"
 import { Contact } from "@/components/sections/Contact"
 import { meta, structured } from "@/lib/seo"
-import { person } from "@/content/site"
-export const metadata = meta("/", person.name + " — " + person.role, person.intro)
+import { pages } from "@/content/pages"
+export const metadata = meta("/", pages["/"].title, pages["/"].description)
 export default function Home() {
   return (
     <>

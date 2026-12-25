@@ -96,8 +96,8 @@ export function bindMobile(book: HTMLElement, rail: HTMLElement) {
           anticipatePin: 1,
         },
       })
-      .to(select(".wall h2 span:first-child"), { yPercent: -235 }, 0)
-      .to(select(".wall h2 span:last-child"), { yPercent: 235 }, 0)
+      .to(select(".wall .wall-title span:first-child"), { yPercent: -235 }, 0)
+      .to(select(".wall .wall-title span:last-child"), { yPercent: 235 }, 0)
       .fromTo(
         select(".mosaic"),
         { clipPath: "inset(50% 50% 50% 50%)" },
@@ -105,7 +105,7 @@ export function bindMobile(book: HTMLElement, rail: HTMLElement) {
         0,
       )
       .fromTo(select(".tiles-grid"), { scale: 0.42 }, { scale: 1, duration: 1 }, 0)
-      .to(select(".wall h2"), { opacity: 0, duration: 0.25 }, 0.75)
+      .to(select(".wall .wall-title"), { opacity: 0, duration: 0.25 }, 0.75)
   }
 
   // Lists step in one row at a time.

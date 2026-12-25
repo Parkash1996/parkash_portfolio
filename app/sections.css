@@ -213,3 +213,45 @@
 .tools .highlight {
   background: var(--white);
 }
+.page .lead {
+  max-width: 46ch;
+  margin-top: 1.4rem;
+  font-size: var(--body);
+  line-height: 1.45;
+}
+.steps,
+.link-list {
+  list-style: none;
+  padding: 0;
+}
+.link-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 1.6rem;
+  font-size: var(--body);
+}
+.about-row h3 > span {
+  opacity: 0.45;
+}
+.service-list h2 a {
+  display: flex;
+  gap: 0.4em;
+  align-items: center;
+  font-size: var(--big);
+}
+.details section p + p,
+.details section p + .tech,
+.details section p + ul {
+  margin-top: 1rem;
+}
+.h1-sub {
+  display: block;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -7,6 +7,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      NEXT_PUBLIC_SITE_URL: https://parkash-portfolio.vercel.app
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,6 +21,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm test
+      - run: npm run seo:check
       - name: Validate the configured contact form without sending mail
         env:
           RESEND_API_KEY: re_local_test_only

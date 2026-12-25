@@ -30,11 +30,11 @@ const wall = [
 export function ProjectWall() {
   return (
     <section className="panel wall" id="gallery">
-      <h2 aria-label={edition.gallery.join(" ")}>
+      <p className="wall-title" aria-hidden="true">
         {edition.gallery.map((word) => (
           <span key={word}>{word}</span>
         ))}
-      </h2>
+      </p>
       <div className="mosaic">
         <div className="tiles-grid">
           {wall.map(([slug, kind]) => {
@@ -47,13 +47,15 @@ export function ProjectWall() {
                 href={external ? project.url : "/work/" + slug}
                 target={external ? "_blank" : undefined}
                 rel={external ? "noopener noreferrer" : undefined}
-                aria-label={project.name}
+                aria-label={(external ? "Visit the " : "See the ") + project.name + " project"}
                 data-study={slug}
                 data-image={slug}
               >
                 <Image
                   src={`/work/${slug}/${kind}.webp`}
-                  alt={project.name}
+                  alt={
+                    project.name + " home page on " + (kind === "mobile" ? "mobile" : "desktop")
+                  }
                   fill
                   sizes="(max-width:700px) 44vw,50vw"
                 />
@@ -84,7 +86,10 @@ export function Selected() {
         <div className="project-index">
           {featured.map((p) => (
             <Link href={"/work/" + p.slug} data-study={p.slug} key={p.slug}>
-              <span>{p.name}</span>
+              <span>
+                {p.name}
+                <small>{p.line}</small>
+              </span>
               <Icon name="upRight" size={44} />
             </Link>
           ))}

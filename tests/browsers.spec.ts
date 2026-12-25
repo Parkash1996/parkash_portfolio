@@ -41,7 +41,7 @@ test("resizing, keyboard and reduced motion", async ({ page }) => {
 test("mobile menu traps focus, closes and returns focus", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
-  await expect(page.locator(".site")).toHaveAttribute("data-scroll-triggers", "0")
+  await expect(page.locator(".book")).toHaveAttribute("data-motion", "mobile")
   await expect(page.locator(".book-track")).toHaveCSS("display", "block")
   const open = page.getByRole("button", { name: "Menu" })
   await open.click()

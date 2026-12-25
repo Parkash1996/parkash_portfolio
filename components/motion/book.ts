@@ -40,8 +40,8 @@ export function bindBook(book: HTMLElement, rail: HTMLElement) {
     .to(track, { xPercent: -670, duration: 4.7 }, 3.1)
     .from(select(".intro .statement"), { y: 60, opacity: 0, duration: 0.29 }, 0.63)
     .from(select(".intro .portrait"), { clipPath: "inset(0 100% 0 0)", duration: 0.27 }, 0.7)
-    .to(select(".wall h2 span:first-child"), { x: "-46vw", duration: 0.52 }, 2.09)
-    .to(select(".wall h2 span:last-child"), { x: "46vw", duration: 0.52 }, 2.09)
+    .to(select(".wall .wall-title span:first-child"), { x: "-46vw", duration: 0.52 }, 2.09)
+    .to(select(".wall .wall-title span:last-child"), { x: "46vw", duration: 0.52 }, 2.09)
     .fromTo(
       select(".mosaic"),
       { clipPath: "inset(50% 50% 50% 50%)" },

@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { person, copy } from "@/content/site"
 import { edition } from "@/content/folio"
 import { mailConfig } from "@/lib/env"
@@ -9,6 +10,11 @@ export function Contact() {
     <footer id="contact" className="panel closing">
       <Title lines={edition.closing} />
       <div className="contact-links">
+        <nav className="footer-nav" aria-label={edition.footer}>
+          <Link href="/services">{edition.services}</Link>
+          <Link href="/work">{copy.work}</Link>
+          <Link href="/about">About</Link>
+        </nav>
         {person.showPhone && (
           <a href={"tel:" + person.phone.replaceAll(" ", "")}>{person.phone}</a>
         )}

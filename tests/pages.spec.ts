@@ -2,8 +2,16 @@ import { test, expect } from "@playwright/test"
 import AxeBuilder from "@axe-core/playwright"
 import { featured } from "../content/projects"
 import { person } from "../content/site"
+import { services } from "../content/services"
 
-const paths = ["/", "/about", "/work", ...featured.map((p) => "/work/" + p.slug)]
+const paths = [
+  "/",
+  "/about",
+  "/work",
+  "/services",
+  ...services.map((s) => "/services/" + s.slug),
+  ...featured.map((p) => "/work/" + p.slug),
+]
 test("published pages have metadata, correct headers and no browser errors", async ({
   page,
 }) => {
@@ -41,13 +49,20 @@ test("sitemap, robots, sharing images and structured data", async ({ request, pa
   expect(await (await request.get("/robots.txt")).text()).toContain("/sitemap.xml")
   for (const path of ["/opengraph-image", "/work/indian-big-bazaar/opengraph-image"])
     expect((await request.get(path)).headers()["content-type"]).toContain("image/png")
-  for (const path of ["/", "/work/indian-big-bazaar"]) {
+  for (const [path, type] of [
+    ["/", "WebSite"],
+    ["/work/indian-big-bazaar", "CreativeWork"],
+    ["/services/shopify-developer-mohali", "Service"],
+  ]) {
     await page.goto(path)
     const data = JSON.parse(
       await page.locator('script[type="application/ld+json"]').first().innerText(),
     )
-    expect(data["@type"]).toBe(path === "/" ? "Person" : "CreativeWork")
+    const types = data["@graph"].map((node: { "@type": string }) => node["@type"])
+    expect(types).toContain(type)
+    expect(types).toContain("Person")
   }
+  await page.goto("/work/indian-big-bazaar")
   await expect(page.getByRole("link", { name: "Visit website" })).toHaveAttribute(
     "href",
     "https://indianbigbazzar.com/",
@@ -59,7 +74,7 @@ test("work filtering follows links, refresh and Back", async ({ page }) => {
     ["Shopify", 2],
     ["WordPress", 2],
     ["Frontend", 1],
-    ["All", 8],
+    ["All", 9],
   ] as const) {
     await page.locator(".filters").getByText(name, { exact: true }).click()
     await expect(page).toHaveURL(

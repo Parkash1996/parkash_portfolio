@@ -202,7 +202,7 @@
     padding-block: 72px;
     overflow: hidden;
   }
-  .wall h2 {
+  .wall .wall-title {
     font-size: 13.8vw;
   }
   .tiles-grid {
@@ -445,7 +445,7 @@
   display: block;
   overflow: hidden;
 }
-.book[data-motion="mobile"] .wall h2 {
+.book[data-motion="mobile"] .wall .wall-title {
   position: absolute;
   inset: var(--bar, 0px) 0 0;
   z-index: 2;
@@ -490,4 +490,12 @@
 .rail:is([data-tone="selection"], [data-tone="employers"]) {
   background: var(--sheet);
   color: var(--ink);
+}
+@media (max-width: 760px) {
+  .closing .giant {
+    font-size: 11.5vw;
+  }
+  .cover-role {
+    top: max(calc(var(--bar, 0px) + var(--foot) + 43vw + 3.2em), 44svh);
+  }
 }

@@ -13,9 +13,9 @@ export function Header() {
   const [open, setOpen] = useState(false)
   const items = [
     ["/#top", edition.home],
-    ["/about", copy.about],
+    ["/about", "About"],
     ["/work", copy.work],
-    ["/#services", edition.services],
+    ["/services", edition.services],
     ["/#experience", copy.experience],
     ["/#contact", copy.contact],
   ]

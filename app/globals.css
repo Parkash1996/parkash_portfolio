@@ -92,7 +92,8 @@ h3,
 .brand,
 .scroll-link,
 .numeral,
-.rolling-year {
+.rolling-year,
+.wall-title {
   font-family: var(--font-display);
   font-weight: 400;
   letter-spacing: -0.03em;

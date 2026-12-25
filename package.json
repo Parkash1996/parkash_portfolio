@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "capture": "tsx scripts/capture.ts",
-    "test": "playwright test"
+    "test": "playwright test",
+    "seo:check": "tsx scripts/seo-check.ts"
   },
   "dependencies": {
     "@gsap/react": "2.1.2",

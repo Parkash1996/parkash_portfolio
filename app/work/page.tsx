@@ -5,8 +5,9 @@ import { projects, filters, readFilter } from "@/content/projects"
 import { copy } from "@/content/site"
 import { Preview } from "@/components/frame/Screen"
 import { Icon } from "@/components/ui/Icons"
+import { pages } from "@/content/pages"
 import { meta } from "@/lib/seo"
-export const metadata = meta("/work", copy.work, copy.workIntro)
+export const metadata = meta("/work", pages["/work"].title, pages["/work"].description)
 export default async function Work({
   searchParams,
 }: {
@@ -17,7 +18,8 @@ export default async function Work({
   return (
     <>
       <div className="wrap page">
-        <h1>{copy.work}</h1>
+        <h1>{copy.workTitle}</h1>
+        <p className="lead">{copy.workLead}</p>
         <WorkGrid filter={filter}>
           <nav className="filters" aria-label={copy.filter}>
             {filters.map((f) => (

@@ -35,7 +35,7 @@ export function enter(book: HTMLElement, safe: Safe) {
       2.23,
     )
     .from(
-      select(".cover-role,.location,.tenure,.scroll-link"),
+      select(".cover-role,.h1-sub,.location,.tenure,.scroll-link"),
       { clipPath: "inset(0% 0% 100% 0%)", y: 32, duration: 0.68, stagger: 0.045 },
       2.4,
     )

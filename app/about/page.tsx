@@ -8,8 +8,10 @@ import { Portrait } from "@/components/sections/Chapters"
 import { Experience } from "@/components/sections/Experience"
 import { Contact } from "@/components/sections/Contact"
 import { Icon } from "@/components/ui/Icons"
+import Link from "next/link"
+import { pages } from "@/content/pages"
 import { meta } from "@/lib/seo"
-export const metadata = meta("/about", copy.about, person.intro)
+export const metadata = meta("/about", pages["/about"].title, pages["/about"].description)
 export default function About() {
   const cv = "/parkash-pathania-resume.pdf"
   return (
@@ -18,7 +20,18 @@ export default function About() {
         <div className="grid-page about-intro">
           <div>
             <h1>{copy.about}</h1>
-            <p>{person.intro}</p>
+            {copy.aboutText.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+            <p>
+              <Link className="text-link" href="/services">
+                See the web design services I offer
+              </Link>
+              {" · "}
+              <Link className="text-link" href="/work">
+                Browse my web design portfolio
+              </Link>
+            </p>
             {existsSync(join(process.cwd(), "public", cv)) && (
               <a href={cv} className="button" download>
                 {copy.cv}
