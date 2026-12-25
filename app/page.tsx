@@ -1,9 +1,15 @@
-import { person } from "@/content/site"
+import { Hero } from "@/components/frame/Hero"
+import { Selected, More } from "@/components/sections/Projects"
+import { Tools } from "@/components/sections/Tools"
+import { Experience } from "@/components/sections/Experience"
 export default function Home() {
   return (
-    <main className="wrap">
-      <h1>{person.name}</h1>
-      <p>{person.headline}</p>
-    </main>
+    <>
+      <Hero />
+      <Selected />
+      <More />
+      <Tools />
+      <Experience />
+    </>
   )
 }

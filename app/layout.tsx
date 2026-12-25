@@ -1,8 +1,15 @@
-import { Anybody, Hanken_Grotesk } from "next/font/google"
+import { Fraunces, Hanken_Grotesk } from "next/font/google"
+import { Header } from "@/components/ui/Header"
+import { Contact } from "@/components/sections/Contact"
+import { copy } from "@/content/site"
 import "./globals.css"
-const display = Anybody({
+import "./hero.css"
+import "./work.css"
+import "./sections.css"
+const display = Fraunces({
   subsets: ["latin"],
-  axes: ["wdth"],
+  style: ["normal", "italic"],
+  axes: ["opsz", "SOFT"],
   variable: "--font-display",
   display: "swap",
 })
@@ -10,7 +17,14 @@ const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-body", displ
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={display.variable + " " + body.variable}>
-      <body>{children}</body>
+      <body>
+        <a href="#main" className="skip">
+          {copy.skip}
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Contact />
+      </body>
     </html>
   )
 }
