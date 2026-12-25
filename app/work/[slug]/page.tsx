@@ -3,6 +3,7 @@ import Link from "next/link"
 import { featured } from "@/content/projects"
 import { copy } from "@/content/site"
 import { Tech } from "@/components/sections/Projects"
+import { Resize } from "@/components/frame/Resize"
 import { Preview, Screen } from "@/components/frame/Screen"
 import { Icon } from "@/components/ui/Icons"
 import { meta, structured } from "@/lib/seo"
@@ -29,7 +30,9 @@ export default async function Study({ params }: { params: Promise<{ slug: string
         dangerouslySetInnerHTML={{ __html: structured(project) }}
       />
       <h1>{project.name}</h1>
-      <Preview project={project} eager />
+      <Resize>
+        <Preview project={project} eager dual />
+      </Resize>
       <div className="details grid-page">
         <section>
           <h2>{copy.overview}</h2>

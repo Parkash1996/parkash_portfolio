@@ -1,27 +1,35 @@
-import { Fraunces, Hanken_Grotesk } from "next/font/google"
 import { Header } from "@/components/ui/Header"
-import { Contact } from "@/components/sections/Contact"
 import { copy } from "@/content/site"
 import { Shell } from "@/components/motion/Shell"
 import { siteURL } from "@/lib/env"
-export const metadata = { metadataBase: siteURL }
 import "./globals.css"
-import "./hero.css"
 import "./work.css"
 import "./sections.css"
-import "./motion.css"
-const display = Fraunces({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz", "SOFT"],
-  variable: "--font-display",
-  display: "swap",
-})
-const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-body", display: "swap" })
+import "./folio.css"
+import "./chapters.css"
+import "./mobile.css"
+
+export const metadata = { metadataBase: siteURL }
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={display.variable + " " + body.variable}>
-      <body>
+    <html lang="en">
+      <head>
+        <link
+          rel="preload"
+          href="/fonts/PPEditorialOld-Regular.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/PPNeueMontreal-Book.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
+      <body id="top">
         <a tabIndex={0} href="#main" className="skip">
           {copy.skip}
         </a>
@@ -30,7 +38,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <main tabIndex={-1} id="main">
             {children}
           </main>
-          <Contact />
         </Shell>
       </body>
     </html>

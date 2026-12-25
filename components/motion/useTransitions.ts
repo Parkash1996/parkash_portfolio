@@ -1,7 +1,8 @@
 "use client"
 import { useRef, type RefObject } from "react"
 import { usePathname, useRouter } from "next/navigation"
-import { gsap, Flip, ScrollSmoother, ScrollTrigger, useGSAP } from "@/lib/gsap"
+import { openChapter } from "./book"
+import { gsap, Flip, useGSAP } from "@/lib/gsap"
 
 type NodeRef = RefObject<HTMLDivElement | null>
 export function useTransitions(root: NodeRef, restore: RefObject<number | null>) {
@@ -16,6 +17,8 @@ export function useTransitions(root: NodeRef, restore: RefObject<number | null>)
       if (!root.current || !safe) return
       const container = root.current
       const wipe = container.querySelector<HTMLElement>(".wipe")!
+      const initialRestoration = history.scrollRestoration
+      history.scrollRestoration = "manual"
       const pop = safe(() => {
         if (location.pathname !== last.current) {
           positions.current.set(last.current, window.scrollY)
@@ -41,13 +44,9 @@ export function useTransitions(root: NodeRef, restore: RefObject<number | null>)
           link.hash
         ) {
           const target = document.getElementById(link.hash.slice(1))
-          const smoother = ScrollSmoother.get()
-          if (smoother && target) {
+          if (target && openChapter(link.hash)) {
             event.preventDefault()
             if (location.hash !== link.hash) history.pushState(null, "", link.hash)
-            const pin = ScrollTrigger.getAll().find((t) => t.pin && target.contains(t.pin))
-            if (pin) smoother.scrollTo(pin.start + innerHeight * 0.2, true)
-            else smoother.scrollTo(target, true, "top top")
             target.tabIndex = -1
             target.focus({ preventScroll: true })
           }
@@ -65,18 +64,26 @@ export function useTransitions(root: NodeRef, restore: RefObject<number | null>)
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
         const slug = link.dataset.study
         const source = slug
-          ? container.querySelector<HTMLElement>(`[data-image="${slug}"]`)
+          ? (link.closest<HTMLElement>("[data-image]") ??
+            container.querySelector<HTMLElement>(
+              `.work-shot[data-image="${slug}"], .preview[data-image="${slug}"]`,
+            ))
           : null
         const bounds = source?.getBoundingClientRect()
         if (
           source &&
           bounds &&
           bounds.width > 0 &&
+          bounds.right > 0 &&
+          bounds.left < innerWidth &&
+          getComputedStyle(source).visibility === "visible" &&
           bounds.top < innerHeight &&
           bounds.bottom > 0
         ) {
           ghost.current?.remove()
-          const image = source.cloneNode(true) as HTMLElement
+          const image = document.createElement("div")
+          image.append(...Array.from(source.childNodes).map((node) => node.cloneNode(true)))
+          image.className = source.className
           image.setAttribute("aria-hidden", "true")
           image.removeAttribute("data-image")
           image.querySelector(".mobile")?.remove()
@@ -85,6 +92,8 @@ export function useTransitions(root: NodeRef, restore: RefObject<number | null>)
             .forEach((el) => (el.style.opacity = "1"))
           image.style.clipPath = "none"
           image.classList.add("project-flight")
+          image.style.position = "fixed"
+          image.style.visibility = "visible"
           Object.assign(image.style, {
             left: bounds.left + "px",
             top: bounds.top + "px",
@@ -112,6 +121,7 @@ export function useTransitions(root: NodeRef, restore: RefObject<number | null>)
       return () => {
         container.removeEventListener("click", click, true)
         window.removeEventListener("popstate", pop)
+        history.scrollRestoration = initialRestoration
         ghost.current?.remove()
       }
     },
@@ -122,7 +132,6 @@ export function useTransitions(root: NodeRef, restore: RefObject<number | null>)
       if (path === last.current) return
       last.current = path
       if (!travel.current) {
-        ScrollSmoother.get()?.scrollTop(0)
         window.scrollTo(0, 0)
       }
       travel.current = false

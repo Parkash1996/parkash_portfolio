@@ -1,0 +1,357 @@
+/* The horizontal timeline has a fully readable vertical equivalent. */
+@media (prefers-reduced-motion: reduce),
+  (max-width: 959px),
+  (max-height: 479px),
+  (pointer: coarse),
+  (hover: none),
+  (scripting: none) {
+  .book-track {
+    overflow: clip;
+  }
+  .panel {
+    min-height: max(520px, 88svh);
+  }
+  .cover,
+  .closing {
+    min-height: max(500px, 100svh);
+  }
+  .wall {
+    min-height: auto;
+    gap: 8vw;
+    padding-block: 12vw;
+  }
+  .tiles-grid {
+    height: auto;
+    grid-template-rows: repeat(3, 1fr);
+    aspect-ratio: 1.56;
+  }
+  .practice {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .practice-intro {
+    grid-column: 1/-1;
+    min-height: max(280px, 45svh);
+  }
+  .service {
+    min-height: max(340px, 58svh);
+    border-top: 1px solid #ffffff22;
+  }
+  .service-art {
+    clip-path: none;
+  }
+  .service-art:after {
+    background: #191613bf;
+  }
+  .work-window {
+    display: none;
+  }
+  .right-column {
+    left: 43%;
+  }
+  .project-index a {
+    font-size: min(4.2vw, 9svh);
+  }
+  .intro .portrait {
+    max-height: 42svh;
+    max-width: 47%;
+  }
+  .selection-end {
+    flex-wrap: wrap;
+  }
+  .intro,
+  .selection,
+  .employers {
+    min-height: max(560px, 86svh);
+  }
+  .rail {
+    background: var(--hero);
+    color: var(--ivory);
+  }
+  .project-index svg {
+    opacity: 1;
+    transform: none;
+  }
+  .scroll-link:after {
+    transform: scaleX(1);
+  }
+  .opening {
+    display: none;
+  }
+}
+@media (max-width: 959px) {
+  .giant {
+    top: var(--foot);
+    font-size: min(14.4vw, 30svh);
+  }
+  .cover-role {
+    font-size: clamp(17px, 2.17vw, 22px);
+  }
+  .closing .giant {
+    font-size: min(13vw, 27svh);
+  }
+  .contact-links {
+    max-width: 26%;
+    gap: 0 1.2rem;
+  }
+  .service .numeral {
+    font-size: clamp(60px, 10vw, 100px);
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --rail: clamp(44px, 10vw, 54px);
+    --gutter: clamp(16px, 5vw, 34px);
+    --foot: clamp(26px, 4.5svh, 48px);
+    --small: 15px;
+    --cap: 11px;
+    --body: 19px;
+  }
+  .grid-page {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .rail .brand {
+    font-size: 15px;
+  }
+  .edition-mark {
+    margin-top: 26px;
+  }
+  .year-mark {
+    margin-bottom: 26px;
+  }
+  .rail dialog nav a {
+    font-size: clamp(32px, 9vw, 65px);
+  }
+  .panel {
+    padding-block: var(--foot);
+  }
+  .giant,
+  .closing .giant {
+    top: var(--foot);
+    font-size: 18vw;
+    line-height: 1.03;
+    letter-spacing: -0.033em;
+  }
+  .giant .line-mask > span {
+    transform: scaleX(0.79);
+  }
+  .cover-role {
+    top: max(calc(var(--foot) + 43vw), 39svh);
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    max-width: 24ch;
+    font-size: clamp(21px, 5.65vw, 30px);
+  }
+  .cover,
+  .closing {
+    min-height: max(100svh, calc(67vw + 280px));
+    overflow: clip;
+  }
+  .location {
+    bottom: calc(var(--foot) + 68px);
+  }
+  .tenure {
+    left: var(--gutter);
+  }
+  .scroll-link {
+    font-size: clamp(24px, 6.5vw, 36px);
+    bottom: var(--foot);
+  }
+  .intro,
+  .selection,
+  .employers {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(38px, 8svh, 76px);
+    min-height: 90svh;
+  }
+  .right-column {
+    position: static;
+    flex: 1;
+    gap: 24px;
+    width: 100%;
+  }
+  .right-column > .micro {
+    margin: 0;
+  }
+  .aside-note {
+    position: static;
+    order: 3;
+  }
+  .chapter {
+    position: static;
+    width: fit-content;
+  }
+  .statement {
+    font-size: clamp(25px, 5.75vw, 36px);
+  }
+  .intro .portrait {
+    position: static;
+    width: 64%;
+    height: auto;
+    align-self: end;
+    max-width: 350px;
+    max-height: none;
+  }
+  .intro .aside-note {
+    display: none;
+  }
+  .wall {
+    gap: 40px;
+    padding-block: 72px;
+    overflow: hidden;
+  }
+  .wall h2 {
+    font-size: 13.8vw;
+  }
+  .tiles-grid {
+    width: 140%;
+    margin-inline: -20%;
+    gap: 2vw;
+  }
+  .tile-mobile img {
+    border-radius: 2vw;
+  }
+  .project-index a,
+  .employer-list a {
+    font-size: clamp(24px, 6.75vw, 48px);
+    padding-block: 0.38em;
+  }
+  .project-index svg {
+    width: 0.7em;
+    height: 0.7em;
+  }
+  .employer-list small {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  .selection-end {
+    display: block;
+  }
+  .selection-end .micro {
+    margin-bottom: 20px;
+  }
+  .practice {
+    display: block;
+    padding: 0;
+  }
+  .practice-intro {
+    min-height: 55svh;
+    padding: var(--foot) var(--gutter);
+  }
+  .service {
+    padding: var(--foot) var(--gutter);
+    min-height: 60svh;
+  }
+  .service h3 {
+    font-size: clamp(34px, 8vw, 52px);
+  }
+  .service-art img {
+    border-width: 6px;
+    border-radius: 10px;
+    max-height: 86%;
+    width: auto;
+  }
+  .mobile-art img {
+    border-radius: 24px;
+  }
+  .closing .giant {
+    font-size: 17.8vw;
+  }
+  .closing .line-mask > span {
+    transform: scaleX(0.8);
+  }
+  .contact-links {
+    top: calc(var(--foot) + 42vw);
+    left: var(--gutter);
+    max-width: none;
+    justify-content: start;
+    gap: 2px 18px;
+  }
+  .address {
+    bottom: calc(var(--foot) + 74px);
+    right: var(--gutter);
+  }
+  .address a {
+    font-size: clamp(16px, 5.22vw, 33px);
+    border: 0;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .to-top {
+    left: var(--gutter);
+    right: auto;
+  }
+  .page h1 {
+    font-size: clamp(34px, 9vw, 66px);
+  }
+  .card-title h2 {
+    font-size: clamp(23px, 6.8vw, 40px);
+    overflow-wrap: anywhere;
+  }
+  .filters {
+    gap: 3px;
+  }
+  .filters a {
+    padding-inline: 9px;
+    font-size: 16px;
+  }
+  .next-link a {
+    font-size: clamp(28px, 7.6vw, 50px);
+  }
+  .next-link svg {
+    width: 25px;
+  }
+  .preview .chrome {
+    padding-inline: 8px;
+    font-size: 11px;
+  }
+  .handle {
+    right: -14px;
+  }
+}
+@media (max-width: 360px) {
+  .cover-role {
+    font-size: 20px;
+  }
+  .tenure,
+  .location {
+    font-size: 14px;
+  }
+  .intro .statement {
+    font-size: 23px;
+  }
+  .address a {
+    font-size: 5vw;
+  }
+}
+@media (scripting: none) {
+  .rail {
+    width: 100%;
+    height: auto;
+  }
+  .book-track {
+    position: static;
+    display: block;
+  }
+  .book .panel {
+    height: auto;
+  }
+}
+@media (max-width: 760px) {
+  .intro .portrait img {
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+  .intro .portrait {
+    position: relative;
+  }
+}
+@media (max-width: 359px) {
+  .giant .line-mask > span {
+    transform: scaleX(0.75);
+  }
+}

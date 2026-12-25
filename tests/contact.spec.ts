@@ -31,6 +31,7 @@ test("contact falls back to mailto or validates the configured form", async ({ p
     await expect(contact).toHaveCount(0)
     return
   }
+  await page.getByRole("button", { name: "Send a message" }).click()
   await contact.getByLabel("Name").fill("Visitor")
   await contact.getByLabel("Email").fill("bad")
   await contact.getByRole("button").click()

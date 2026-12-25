@@ -29,40 +29,6 @@ export function Icon({ name, size = 20 }: { name: keyof typeof icons; size?: num
     </svg>
   )
 }
-export function Flower() {
-  return (
-    <svg
-      viewBox="-20 -20 40 40"
-      width="34"
-      height="34"
-      fill="none"
-      stroke="var(--magenta)"
-      strokeWidth="3.8"
-      aria-hidden="true"
-    >
-      {Array.from({ length: 6 }, (_, i) => (
-        <path key={i} d="M-19 0H19" transform={`rotate(${i * 30})`} />
-      ))}
-    </svg>
-  )
-}
-export function Orbit() {
-  return (
-    <svg
-      className="orbit"
-      viewBox="-154 -154 308 308"
-      fill="none"
-      stroke="var(--magenta)"
-      strokeWidth="1.15"
-      aria-hidden="true"
-    >
-      {Array.from({ length: 24 }, (_, i) => (
-        <ellipse key={i} rx="143" ry="57" transform={`rotate(${i * 7.5})`} />
-      ))}
-      <circle fill="var(--marigold)" stroke="none" r="15" />
-    </svg>
-  )
-}
 export function Dots() {
   return (
     <span className="dots" aria-hidden="true">

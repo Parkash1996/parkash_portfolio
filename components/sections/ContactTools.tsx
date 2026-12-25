@@ -1,7 +1,8 @@
 "use client"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { copy, person } from "@/content/site"
-import { Icon } from "@/components/ui/Icons"
+import { edition } from "@/content/folio"
+import { Icon } from "../ui/Icons"
 export function ContactTools() {
   const [message, setMessage] = useState("")
   async function copyAddress() {
@@ -13,28 +14,47 @@ export function ContactTools() {
     }
   }
   return (
-    <button className="copy" onClick={copyAddress}>
-      <Icon name="copy" />
-      <span aria-live="polite">{message || copy.copy}</span>
+    <button className="copy" onClick={copyAddress} aria-live="polite">
+      {message || copy.copy}
     </button>
   )
 }
 export function Clock() {
   const [time, setTime] = useState("")
   useEffect(() => {
-    const formatter = new Intl.DateTimeFormat("en-IN", {
+    const format = new Intl.DateTimeFormat("en-GB", {
       timeZone: person.timeZone,
       hour: "2-digit",
       minute: "2-digit",
+      hourCycle: "h23",
     })
-    const tick = () => setTime(formatter.format(new Date()))
+    const tick = () => setTime(format.format(new Date()))
     tick()
     const timer = setInterval(tick, 10000)
     return () => clearInterval(timer)
   }, [])
   return (
-    <span>
-      {copy.localTime} · {time || "—"}
-    </span>
+    <>
+      {edition.location}
+      <br />({edition.zone}) {time}
+    </>
+  )
+}
+export function FormDialog({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  return (
+    <>
+      <button onClick={() => ref.current?.showModal()}>{edition.write}</button>
+      <dialog className="mail-dialog" ref={ref} aria-label={edition.write}>
+        <button
+          aria-label={copy.close}
+          className="mail-close"
+          onClick={() => ref.current?.close()}
+        >
+          <Icon name="close" size={30} />
+        </button>
+        {children}
+      </dialog>
+    </>
   )
 }

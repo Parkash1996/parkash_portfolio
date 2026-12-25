@@ -107,6 +107,15 @@ export const more: OtherProject[] = [
     url: "https://jcbltyres.com",
     summary: "Tyre supplier and exporter",
   },
+  {
+    slug: "codeapp-technologies",
+    name: "CodeApp Technologies",
+    url: "https://codeapptechnologies.com",
+    summary: "Software and web development company",
+    company: "CodeApp Technologies",
+    role: unconfirmed,
+    technologies: unconfirmed,
+  },
 ]
 export const projects = [...featured, ...more]
 export const technologies = Array.from(

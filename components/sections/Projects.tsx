@@ -1,8 +1,10 @@
 import Link from "next/link"
-import { featured, more } from "@/content/projects"
-import { copy } from "@/content/site"
-import { Preview, Screen } from "@/components/frame/Screen"
-import { Icon } from "@/components/ui/Icons"
+import Image from "next/image"
+import { edition } from "@/content/folio"
+import { featured, projects } from "@/content/projects"
+import { Screen } from "../frame/Screen"
+import { Icon } from "../ui/Icons"
+
 export function Tech({ items }: { items: string[] }) {
   return (
     <ul className="tech">
@@ -12,70 +14,89 @@ export function Tech({ items }: { items: string[] }) {
     </ul>
   )
 }
-export function Selected() {
+
+// Alternate desktop, product detail and phone views in the expanding work wall.
+const wall = [
+  ["life-aveda", "full"],
+  ["jcbl-auto-moto", "desktop"],
+  ["get-gambit", "mobile"],
+  ["jcbl-batteries", "desktop"],
+  ["lifesrota", "desktop"],
+  ["jcbl-tyres", "desktop"],
+  ["get-gambit", "desktop"],
+  ["indian-big-bazaar", "mobile"],
+  ["codeapp-technologies", "desktop"],
+] as const
+export function ProjectWall() {
   return (
-    <section className="wrap selected section" id="selected">
-      <div className="selected-stage">
-        <div className="section-heading">
-          <h2>{copy.selected}</h2>
-          <Link className="text-link" href="/work">
-            {copy.all}
-            <Icon name="upRight" />
-          </Link>
-        </div>
-        <div className="slides">
-          {featured.map((project, i) => (
-            <article className="feature grid-page" key={project.slug}>
-              <div className="stage-screen">
-                <Preview project={project} dual />
-              </div>
-              <div className="feature-copy">
-                <span className="counter">
-                  <b>{String(i + 1).padStart(2, "0")}</b> /{" "}
-                  {String(featured.length).padStart(2, "0")}
-                </span>
-                <h3>{project.name}</h3>
-                <p>{project.summary}</p>
-                <Tech items={project.technologies} />
-                <Link
-                  href={"/work/" + project.slug}
-                  data-study={project.slug}
-                  className="text-link arrow"
-                >
-                  {copy.study}
-                  <Icon name="upRight" />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="project-controls">
-          {featured.map((p) => (
-            <button
-              type="button"
-              className="project-control"
-              key={p.slug}
-              aria-label={copy.show + " " + p.name}
-            />
-          ))}
+    <section className="panel wall" id="gallery">
+      <h2 aria-label={edition.gallery.join(" ")}>
+        {edition.gallery.map((word) => (
+          <span key={word}>{word}</span>
+        ))}
+      </h2>
+      <div className="mosaic">
+        <div className="tiles-grid">
+          {wall.map(([slug, kind]) => {
+            const project = projects.find((p) => p.slug === slug)!
+            const external = !("category" in project)
+            return (
+              <Link
+                key={slug + kind}
+                className={"tile tile-" + kind}
+                href={external ? project.url : "/work/" + slug}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
+                aria-label={project.name}
+                data-study={slug}
+                data-image={slug}
+              >
+                <Image
+                  src={`/work/${slug}/${kind}.webp`}
+                  alt={project.name}
+                  fill
+                  sizes="(max-width:700px) 44vw,50vw"
+                />
+              </Link>
+            )
+          })}
         </div>
       </div>
     </section>
   )
 }
-export function More() {
+export function Selected() {
   return (
-    <section className="wrap section more">
-      <h2>{copy.more}</h2>
-      {more.map((p) => (
-        <a className="row" target="_blank" rel="noopener noreferrer" key={p.slug} href={p.url}>
-          <strong className="display">{p.name}</strong>
-          <span>{p.summary}</span>
-          <span>{p.company}</span>
-          <Screen project={p} />
-          <Icon name="upRight" />
-        </a>
-      ))}
+    <section className="panel selection" id="selected">
+      <h2 className="chapter">{edition.chapters[1]}</h2>
+      <div className="work-window" aria-hidden="true">
+        <svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100">
+          <path d="M0 0L100 100" stroke="currentColor" vectorEffect="non-scaling-stroke" />
+        </svg>
+        {featured.map((project) => (
+          <div key={project.slug} data-image={project.slug} className="work-shot">
+            <Screen project={project} />
+          </div>
+        ))}
+      </div>
+      <div className="right-column">
+        <span className="micro">{edition.selected}</span>
+        <div className="project-index">
+          {featured.map((p) => (
+            <Link href={"/work/" + p.slug} data-study={p.slug} key={p.slug}>
+              <span>{p.name}</span>
+              <Icon name="upRight" size={44} />
+            </Link>
+          ))}
+        </div>
+        <div className="selection-end">
+          <p className="micro">{edition.note}</p>
+          <Link href="/work" className="more-link">
+            {edition.view}
+            <Icon name="right" size={23} />
+          </Link>
+        </div>
+      </div>
     </section>
   )
 }

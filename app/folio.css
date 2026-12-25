@@ -1,0 +1,239 @@
+.book {
+  position: relative;
+}
+.panel {
+  position: relative;
+  padding: var(--gutter);
+  background: var(--white);
+  min-height: 100svh;
+  isolation: isolate;
+}
+.cover,
+.closing,
+.opening {
+  background: var(--hero);
+  color: var(--ivory);
+}
+.cover,
+.closing {
+  font-size: var(--small);
+  font-weight: 400;
+  line-height: 1.37;
+  letter-spacing: -0.01em;
+}
+.giant,
+.rolling-year {
+  font-size: min(12.4vw, 29svh);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.giant {
+  position: absolute;
+  left: var(--gutter);
+  top: 4.1svh;
+  margin-left: -0.047em;
+}
+.giant span {
+  display: block;
+}
+.line-mask {
+  overflow: clip;
+  overflow-clip-margin: 0.012em;
+  width: max-content;
+  padding-inline: 0.03em 0.09em;
+}
+.line-mask > span,
+.rolling-year > div > span {
+  position: relative;
+  top: 0.089em;
+  transform: scaleX(0.83);
+  transform-origin: left center;
+}
+.cover-role {
+  font-size: var(--body);
+  line-height: 1.36;
+  letter-spacing: -0.014em;
+  font-weight: 400;
+  position: absolute;
+  right: var(--gutter);
+  top: calc(var(--foot) + 0.38em);
+  width: 29%;
+}
+.location,
+.tenure,
+.scroll-link,
+.address,
+.to-top,
+.aside-note,
+.practice-text,
+.work-window {
+  position: absolute;
+  bottom: var(--foot);
+}
+.location,
+.aside-note,
+.practice-text,
+.work-window,
+.address {
+  left: var(--gutter);
+}
+.tenure {
+  left: 35.5%;
+}
+.scroll-link,
+.to-top {
+  right: var(--gutter);
+  bottom: calc(var(--foot) - 3px);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.scroll-link {
+  font-size: clamp(27px, 2.4vw, 52px);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  transform: scaleX(0.83);
+  transform-origin: right;
+}
+.opening {
+  display: none;
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  background: #262120;
+  overflow: hidden;
+  pointer-events: none;
+}
+.rolling-year {
+  position: absolute;
+  top: 7.45svh;
+  left: var(--gutter);
+  overflow: hidden;
+  height: 1.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.rolling-year > div > span {
+  display: block;
+  transform: scaleX(0.89);
+  padding-right: 0.15em;
+}
+.opening-caption {
+  position: absolute;
+  bottom: var(--foot);
+  right: var(--gutter);
+  font-size: var(--body);
+  letter-spacing: -0.01em;
+}
+.load-rule {
+  position: absolute;
+  bottom: 0;
+  height: 2.5svh;
+  left: 0;
+  width: 100%;
+  transform-origin: left;
+  background: var(--hero);
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 960px) and (min-height: 480px) and (pointer: fine) and (hover: hover) {
+  .opening {
+    display: block;
+  }
+  .book {
+    height: calc(100svh + 706vw);
+  }
+  .book-viewport {
+    height: 100svh;
+    position: sticky;
+    top: 0;
+    overflow: clip;
+  }
+  .book-track {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    will-change: transform;
+  }
+  .book .panel {
+    flex: none;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  .book .practice {
+    width: 170%;
+  }
+}
+.closing {
+  background: var(--end);
+  color: #e3dfdc;
+}
+.closing .giant {
+  margin-left: 0;
+}
+.closing .line-mask > span {
+  transform: scaleX(0.98);
+}
+.contact-links {
+  position: absolute;
+  top: var(--foot);
+  right: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+  flex-wrap: wrap;
+  justify-content: end;
+  font-size: var(--small);
+  max-width: 32%;
+}
+.contact-links > a,
+.contact-links > button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.address a {
+  display: block;
+  width: fit-content;
+  margin-top: 0.3em;
+  font-size: clamp(24px, 2.34vw, 54px);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  border-bottom: 1px solid;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.to-top {
+  align-items: end;
+  padding-bottom: 3px;
+}
+.micro {
+  font-size: var(--cap);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  display: block;
+  text-transform: uppercase;
+}
+.mail-dialog {
+  color: var(--ivory);
+  background: var(--ink);
+  padding: var(--gutter);
+  margin: auto;
+  width: min(92vw, 850px);
+  max-height: 92dvh;
+}
+.mail-dialog::backdrop {
+  background: #191512ab;
+}
+.mail-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+main > .closing {
+  margin-top: var(--section);
+}

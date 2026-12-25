@@ -1,27 +1,8 @@
-.section-heading,
 .card-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  flex-wrap: wrap;
-}
-.section-heading h2 {
-  margin: 0;
-}
-.feature {
-  align-items: center;
-  position: relative;
-}
-.feature + .feature {
-  margin-top: clamp(80px, 10vw, 190px);
-}
-.feature-copy {
-  grid-column: 9/-1;
-}
-.stage-screen {
-  grid-column: span 7;
-  position: relative;
 }
 .preview {
   overflow: hidden;
@@ -71,70 +52,25 @@
 .placeholder strong {
   font-size: clamp(26px, 4vw, 70px);
 }
-.counter {
-  font-size: 16px;
-  letter-spacing: 0.08em;
-  font-variant-numeric: tabular-nums;
-}
-.counter b {
-  color: var(--magenta);
-  font-weight: 600;
-}
-.feature h3 {
-  font-size: clamp(40px, 4.4vw, 76px);
-  margin-block: 20px;
-}
 .tech {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 10px;
 }
 .tech li {
-  border: 1px solid #a6bcba;
+  border: 1px solid var(--mist);
   padding: 0.2em 0.66em;
   font-size: clamp(15px, 1.1vw, 18px);
 }
-.feature .tech {
-  margin-top: 24px;
-}
-.row {
-  display: grid;
-  grid-template-columns: 3fr 3fr 1.6fr auto;
-  align-items: center;
-  min-height: 110px;
-  gap: 20px;
-  padding: 28px 0;
-  border-top: 1px solid #97afad;
-  position: relative;
-}
-.row:last-child {
-  border-bottom: 1px solid #97afad;
-}
-.row strong {
-  font-size: clamp(26px, 2.6vw, 48px);
-}
-.row .screen {
-  position: absolute;
-  right: 7%;
-  width: min(24vw, 320px);
-  visibility: hidden;
-  border: 1px solid var(--ink);
-  z-index: 1;
-  pointer-events: none;
-}
-.row:is(:focus-visible, :hover) .screen {
-  visibility: visible;
-}
-.row:is(:focus-visible, :hover) strong,
 .cards a:hover h2,
 .next-link a:hover {
-  color: var(--magenta);
+  color: #675f59;
 }
 .filters {
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
-  border-bottom: 1px solid #97afad;
+  border-bottom: 1px solid var(--mist);
   padding-bottom: 28px;
 }
 .filters a {
@@ -173,7 +109,7 @@
 .cards strong {
   display: block;
   margin-top: 12px;
-  color: var(--magenta);
+  color: var(--ink);
   font-size: 16px;
 }
 .details,
@@ -210,7 +146,7 @@
   aspect-ratio: 1.2;
 }
 .next-link {
-  border-top: 1px solid #97afad;
+  border-top: 1px solid var(--mist);
   padding-top: 36px;
 }
 .next-link a {
@@ -221,55 +157,17 @@
   margin-top: 18px;
   min-height: 44px;
 }
-@media (max-width: 1000px) {
-  .feature-copy {
-    grid-column: 8/-1;
-  }
-  .row {
-    grid-template-columns: 1fr 1fr auto;
-  }
-  .row span:nth-child(3) {
-    grid-column: 1;
-    font-size: 15px;
-  }
-  .row svg {
-    grid-column: 3;
-    grid-row: 1;
-  }
-}
 @media (max-width: 760px) {
-  .stage-screen,
-  .feature-copy,
   .details > section,
   .details > div {
     grid-column: 1/-1;
   }
-  .feature,
   .details {
     row-gap: 32px;
   }
-  .section-heading {
-    display: block;
-  }
-  .section-heading h2 {
-    margin-bottom: 12px;
-  }
-  .row,
   .cards,
   .comparison {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .row {
-    gap: 8px;
-  }
-  .row span {
-    grid-column: 1;
-  }
-  .row svg {
-    grid-column: 2;
-  }
-  .row .screen {
-    display: none;
   }
   .filters a {
     padding-inline: 12px;
@@ -311,4 +209,70 @@
 }
 .mobile .placeholder strong {
   font-size: 9cqw;
+}
+.browser {
+  background: white;
+  border: 1px solid var(--mist);
+  position: relative;
+}
+.chrome {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-bottom: 1px solid var(--mist);
+}
+.dots {
+  display: flex;
+  gap: 5px;
+}
+.dots i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: #b5afa9;
+  border-radius: 50%;
+}
+.hero-frame {
+  position: relative;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+.handle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 56px;
+  background: var(--ink);
+  color: white;
+  position: absolute;
+  right: -18px;
+  top: calc(50% - 28px);
+  touch-action: none;
+  cursor: ew-resize;
+}
+.measure {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.measure button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+@container (max-width:600px) {
+  .hero-frame .preview .desktop {
+    display: none;
+  }
+  .hero-frame .preview .mobile {
+    display: block;
+  }
+}
+@media (scripting: none) {
+  .handle,
+  .measure {
+    display: none;
+  }
 }

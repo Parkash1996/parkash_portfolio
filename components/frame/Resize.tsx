@@ -1,6 +1,7 @@
 "use client"
 import { useRef } from "react"
-import { gsap, useGSAP, Draggable, media, ScrollTrigger } from "@/lib/gsap"
+import { Icon } from "@/components/ui/Icons"
+import { gsap, useGSAP, Draggable, ScrollTrigger } from "@/lib/gsap"
 import { copy } from "@/content/site"
 
 export function Resize({ children }: { children: React.ReactNode }) {
@@ -10,14 +11,12 @@ export function Resize({ children }: { children: React.ReactNode }) {
       if (!scope.current || !safe) return
       const root = scope.current
       const frame = root.querySelector<HTMLElement>(".hero-frame")!
-      const name = root.querySelector("h1")!
       const output = root.querySelector<HTMLElement>("[data-readout]")!
       const handle = root.querySelector<HTMLElement>(".handle")!
       const reset = root.querySelector("button")!
       let max = root.clientWidth,
         current = max
-      let start = current,
-        intro: gsap.core.Timeline | undefined
+      let start = current
       const resize = (width: number) => {
         const min = Math.min(320, max)
         current = gsap.utils.clamp(min, max, Math.round(width))
@@ -27,17 +26,9 @@ export function Resize({ children }: { children: React.ReactNode }) {
         handle.setAttribute("aria-valuemax", String(max))
         handle.setAttribute("aria-valuenow", String(current))
         handle.setAttribute("aria-valuetext", current + " " + copy.pixels)
-        const ratio = (current - min) / (max - min || 1)
-        const weight = Math.round(600 - ratio * 300)
-        name.style.fontVariationSettings = `"opsz" 144, "wght" ${weight}, "SOFT" ${Math.round(100 * (1 - ratio))}`
-      }
-      const stop = () => {
-        intro?.kill()
-        intro = undefined
       }
       const refresh = () => ScrollTrigger.refresh(true)
       const full = safe(() => {
-        stop()
         resize(max)
         refresh()
       })
@@ -52,7 +43,6 @@ export function Resize({ children }: { children: React.ReactNode }) {
         }
         if (Object.hasOwn(positions, e.key)) {
           e.preventDefault()
-          stop()
           resize(positions[e.key])
           refresh()
         }
@@ -64,7 +54,6 @@ export function Resize({ children }: { children: React.ReactNode }) {
         cursor: "ew-resize",
         activeCursor: "ew-resize",
         onPress: safe(() => {
-          stop()
           start = current
         }),
         onDrag: safe(function (this: Draggable) {
@@ -75,7 +64,6 @@ export function Resize({ children }: { children: React.ReactNode }) {
       const observer = new ResizeObserver(
         safe(() => {
           if (root.clientWidth === max) return
-          stop()
           const expanded = current === max
           max = root.clientWidth
           resize(expanded ? max : current)
@@ -85,27 +73,8 @@ export function Resize({ children }: { children: React.ReactNode }) {
       reset.addEventListener("click", full)
       handle.addEventListener("dblclick", full)
       handle.addEventListener("keydown", keys)
-      const mm = gsap.matchMedia()
-      mm.add(media, ({ conditions }) => {
-        stop()
-        resize(max)
-        if (conditions?.reduce || max <= 390 || location.hash || window.scrollY) return
-        try {
-          if (sessionStorage.getItem("opened")) return
-          sessionStorage.setItem("opened", "1")
-        } catch {
-          return
-        }
-        const model = { width: 390 }
-        resize(model.width)
-        intro = gsap
-          .timeline({ onUpdate: () => resize(model.width), onComplete: refresh })
-          .to(model, { width: Math.min(max, 768), duration: 0.63 }, 0.12)
-          .to(model, { width: max, duration: 0.77 }, 0.84)
-      })
+      resize(max)
       return () => {
-        stop()
-        mm.revert()
         observer.disconnect()
         drag.kill()
         reset.removeEventListener("click", full)
@@ -116,8 +85,27 @@ export function Resize({ children }: { children: React.ReactNode }) {
     { scope },
   )
   return (
-    <section className="wrap hero" ref={scope}>
-      {children}
+    <section className="resizer" ref={scope}>
+      <div className="hero-frame">
+        {children}
+        <div
+          className="handle"
+          role="slider"
+          aria-label={copy.resize}
+          tabIndex={0}
+          aria-valuenow={320}
+        >
+          <Icon name="width" />
+        </div>
+      </div>
+      <div className="measure">
+        <span>
+          {copy.drag} · <span data-readout /> {copy.unit}
+        </span>
+        <button type="button" aria-label={copy.reset}>
+          <Icon name="reset" />
+        </button>
+      </div>
     </section>
   )
 }

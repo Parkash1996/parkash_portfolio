@@ -66,5 +66,73 @@
       "height": 844,
       "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoIABIAPm0skUWkIqGYBABABsSxAE6AxVp2wd+vm/5oI/z9gAD++NJ/dvy/cac8grhkbl9qQ5gL9oZgDR8X3JfdJgp/FfqNfdWVIEYkCsEghY5E/fPoj9Qpb6Z72P8fO/tPZrF3EdHZr8AI+hHrvhwv2dwFDl1adpspp8xgx3wAAA=="
     }
+  },
+  "jcbl-auto-moto": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoMAAgAAUAmJZwC7AEPBe3x3rEAAP7641H/W/V6tlog9Yqg13dhi3TE2wrNFrhs0Y0P6v/wKXr2OKpaPH+fioPG6yo50RLw1CBQo77jpmES/XkAAAA="
+    },
+    "full": {
+      "width": 1440,
+      "height": 5000,
+      "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABwAwCdASoFABIAPm0skkWkIqGYBABABsSygFp0EOtObnUGm1gA/vKTIMhif5f3F86U2NCY/TozbeZdnvCCt4MDI9dLfHHZfsZrKID83/gDlYy2nwvTfz3Z6m+8BTrfIH2eJ3IA0w4iMq+I8f/kGJ1PbHhzADiKRgdv3kYAPwpJmAAA"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "blur": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABwBACdASoIABIAPm0ukkWkIqGYBABABsSxAE6I4AyQAC03+SmKxCnaOWcaAAD++uR4sTtKkFpfQNpNCu0wRIA+qcPDB1F3mxyi7eMb9/KkCFlxsOP/BntfA+efTXRre/QBqBZgB/+0ZY8nh3uqNoEdWX+wwhP3skms7k6XUXF4jlsW6JnV7sMxUef4lzD+EMXX1N8dJQuAnkVgS6kSXTrOqZ5A/G3tej/wb+8GEgtH/g3+UgAAAA=="
+    }
+  },
+  "jcbl-batteries": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwAgCdASoMAAgAAUAmJQBOhglAMxLuDrPGIAD+/XHdf/+oOvdk1kENpcptQoj5Gx8dKBNHWkq5MOiTtDq3O76owWxc3Fo/cZS+3OmM59U7fUKqGEgmSFuClHTmT9Dv7pz4d2sq0kkKx3VJDwLAAA=="
+    },
+    "full": {
+      "width": 1440,
+      "height": 5000,
+      "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoFABIAPm0ukkWkIqGYBABABsSygFR6xQBvs3y6IS3NKQAAzj/Palf/zZ29fRL8SyB77Uz/i40b+pRISvpowW9v5bC7DeEWnNn7xzeUSzAa3AhI8uPkDfgAq31Mf2o6TAtFYteia5IIgPR7+AA="
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "blur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwAwCdASoIABIAPm0qkkWkIqGYBABABsSzgE6I//AgLxfhVgeEhAIcAP75Zkd1ZRJuwKE7M+/MKdzy4DPxBjlLgxGsrDQM2Mj2Vu3E7hYsalNizzAS9S9OSmVzqU19ZgVLRxde6Y2/wYQn9EePTG6LkrqQXtBCQNHa/3z3oKO6j9SF6UJ8H7Dc4RZ/CvdsAAA="
+    }
+  },
+  "jcbl-tyres": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoMAAgAAUAmJaQC7AEQFIP3PkAA/v6zY6pGqW8nO7EO7elexAzhPm7SddC0nCUv8TKMlIV/aaMywIGgF1PBJeWvWL0/NUKDrA8oMAeAAAA="
+    },
+    "full": {
+      "width": 1440,
+      "height": 3319,
+      "blur": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACwAwCdASoIABIAPm0skkWkIqGYBABABsSzgGFAD0uFnNLxYwXcAAD+/Y+9mb+4DiP7ceflEUTmZA8Ye7DYIguN3J876IeA1q7w3MCZo//5BVP+Ckxfup3BerUslYEQUTMzA/AehjG9EFwMSNn9aAAA"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoIABIAPm0skkWkIqGYBABABsSygE6GCXgYyWRJqjHChd+8AP79ljjsV/qkc5oZbYX6TGJTV7wEMoIgXBIShUtGbCaZVSjjsbQb49VJ4x2n35lXbtbAnroHs3/oF+K/NYPczWZFm+rYKZw82+2j2njMPb9yjoqbNAA="
+    }
+  },
+  "codeapp-technologies": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAQCdASoMAAgAAUAmJQBOgCKmE4UzjQAA/vyJ9Xg5b4bbyi6kaxbn929C1vP3dbtgXTAZC7QGIGpA3CB/n7GQFDC8rEA6qxAChBf5MlNraScTPOG8TPJ3AAA="
+    },
+    "full": {
+      "width": 1440,
+      "height": 5000,
+      "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwAwCdASoFABIAPm0skkWkIqGYBABABsSygFh2EUo5TeoAAP77PzvUntjusS0UlDaMJemwZQx/mK6+KQWbMN5LjZeqGq/66nt8RIFkxgAAAA=="
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBACdASoIABIAPm0qkUWkIqGYBABABsSgCdMoKOYAsVk9tO1gKh9EwAD++1ue1yPu//l3TtTxK2QPcKJP1+WMtH8ATOjl73Ys0kIrCCrMX3kIJiAXjADxkMlihvUsWkDV7sTXq1h2GZ/BuvenkWP+De5QUrjb9TQKc6ZrXVRvJC/4ARA3KJM8PMNSUAAA"
+    }
   }
 }

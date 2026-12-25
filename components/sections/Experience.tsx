@@ -2,7 +2,7 @@ import { jobs } from "@/content/experience"
 import { copy } from "@/content/site"
 export function Experience() {
   return (
-    <section className="wrap section history">
+    <section className="wrap section history" id="experience">
       <h2>{copy.experience}</h2>
       <div className="jobs">
         <svg aria-hidden="true" width="6" height="100%">
@@ -22,8 +22,8 @@ export function Experience() {
             mask="url(#reveal)"
           />
         </svg>
-        {jobs.map((j) => (
-          <article className="job" key={j.employer}>
+        {jobs.map((j, i) => (
+          <article className="job" id={"job-" + i} key={j.employer}>
             <div>
               <h3>{j.employer}</h3>
               <strong>{j.title}</strong>

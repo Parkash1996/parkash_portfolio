@@ -2,37 +2,40 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useRef, useState } from "react"
-import { nav, person, copy } from "@/content/site"
-import { Flower, Icon } from "./Icons"
+import { copy, person } from "@/content/site"
+import { edition } from "@/content/folio"
+import { Icon } from "./Icons"
+
 export function Header() {
   const pathname = usePathname()
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(false)
-  const links = nav.map(({ href, label }, i) => (
+  const items = [
+    ["/#top", edition.home],
+    ["/about", copy.about],
+    ["/work", copy.work],
+    ["/#services", edition.services],
+    ["/#experience", copy.experience],
+    ["/#contact", copy.contact],
+  ]
+  const links = items.map(([href, label]) => (
     <Link
-      className={i === 2 ? "button ink" : "text-link"}
-      key={href}
       tabIndex={0}
+      key={href}
       href={href}
       aria-current={pathname === href ? "page" : undefined}
       onClick={() => dialog.current?.close()}
     >
       {label}
-      {i === 2 && <Icon name="upRight" size={17} />}
+      <Icon name="upRight" size={28} />
     </Link>
   ))
   return (
-    <header className="wrap header" id="top">
-      <Link tabIndex={0} className="brand" href="/">
-        <Flower />
-        {person.name}
-      </Link>
-      <nav className="desktop-nav" aria-label={copy.primary}>
-        {links}
-      </nav>
+    <header className="rail">
       <button
         className="menu-toggle"
+        aria-label={copy.menu}
         ref={trigger}
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -41,11 +44,19 @@ export function Header() {
           dialog.current?.showModal()
         }}
       >
-        {copy.menu}
-        <Icon name="menu" />
+        <span />
+        <span />
+        <span />
       </button>
+      <span className="edition-mark">{edition.mark}</span>
+      <Link className="brand" tabIndex={0} href="/#top">
+        {person.name}
+      </Link>
+      <span className="year-mark">©  {edition.year}</span>
+      <span className="rail-progress" aria-hidden="true" />
       <dialog
         ref={dialog}
+        aria-label={copy.menu}
         onKeyDown={(event) => {
           if (event.key !== "Tab") return
           const controls = event.currentTarget.querySelectorAll<HTMLElement>("button,a")
@@ -59,18 +70,25 @@ export function Header() {
             first.focus()
           }
         }}
-        aria-label={copy.menu}
         onClose={() => {
           setOpen(false)
           trigger.current?.focus({ preventScroll: true })
         }}
       >
-        <button className="menu-toggle" onClick={() => dialog.current?.close()}>
-          {copy.close}
-          <Icon name="close" />
+        <button
+          className="menu-close"
+          aria-label={copy.close}
+          onClick={() => dialog.current?.close()}
+        >
+          <Icon name="close" size={30} />
         </button>
         <nav aria-label={copy.primary}>{links}</nav>
       </dialog>
+      <noscript>
+        <nav className="plain-menu" aria-label={copy.primary}>
+          {links}
+        </nav>
+      </noscript>
     </header>
   )
 }
