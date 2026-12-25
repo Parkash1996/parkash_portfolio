@@ -1,3 +1,4 @@
+import { WorkGrid } from "@/components/motion/WorkGrid"
 import Link from "next/link"
 import { projects, filters, readFilter } from "@/content/projects"
 import { copy } from "@/content/site"
@@ -13,51 +14,53 @@ export default async function Work({
   return (
     <div className="wrap page">
       <h1>{copy.work}</h1>
-      <nav className="filters" aria-label={copy.filter}>
-        {filters.map((f) => (
-          <Link
-            key={f}
-            aria-current={filter === f ? "page" : undefined}
-            href={f === "All" ? "/work" : "/work?filter=" + f.toLowerCase()}
-            scroll={false}
-          >
-            {f}
-          </Link>
-        ))}
-      </nav>
-      <div className="cards">
-        {projects.map((p) => {
-          const featured = "category" in p
-          const card = (
-            <>
-              <Preview project={p} />
-              <div className="card-title">
-                <h2>{p.name}</h2>
-                <Icon name="upRight" />
-              </div>
-              <p>{p.summary}</p>
-              <strong>{featured ? p.category : p.company}</strong>
-            </>
-          )
-          return (
-            <article
-              key={p.slug}
-              hidden={filter !== "All" && (!featured || p.category !== filter)}
-              data-category={featured ? p.category : ""}
+      <WorkGrid filter={filter}>
+        <nav className="filters" aria-label={copy.filter}>
+          {filters.map((f) => (
+            <Link
+              key={f}
+              aria-current={filter === f ? "page" : undefined}
+              href={f === "All" ? "/work" : "/work?filter=" + f.toLowerCase()}
+              scroll={false}
             >
-              {featured ? (
-                <Link href={"/work/" + p.slug} data-study={p.slug}>
-                  {card}
-                </Link>
-              ) : (
-                <a href={p.url} target="_blank" rel="noopener noreferrer">
-                  {card}
-                </a>
-              )}
-            </article>
-          )
-        })}
-      </div>
+              {f}
+            </Link>
+          ))}
+        </nav>
+        <div className="cards">
+          {projects.map((p) => {
+            const featured = "category" in p
+            const card = (
+              <>
+                <Preview project={p} />
+                <div className="card-title">
+                  <h2>{p.name}</h2>
+                  <Icon name="upRight" />
+                </div>
+                <p>{p.summary}</p>
+                <strong>{featured ? p.category : p.company}</strong>
+              </>
+            )
+            return (
+              <article
+                key={p.slug}
+                hidden={filter !== "All" && (!featured || p.category !== filter)}
+                data-category={featured ? p.category : ""}
+              >
+                {featured ? (
+                  <Link href={"/work/" + p.slug} data-study={p.slug}>
+                    {card}
+                  </Link>
+                ) : (
+                  <a href={p.url} target="_blank" rel="noopener noreferrer">
+                    {card}
+                  </a>
+                )}
+              </article>
+            )
+          })}
+        </div>
+      </WorkGrid>
     </div>
   )
 }

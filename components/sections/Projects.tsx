@@ -49,6 +49,16 @@ export function Selected() {
             </article>
           ))}
         </div>
+        <div className="project-controls">
+          {featured.map((p) => (
+            <button
+              type="button"
+              className="project-control"
+              key={p.slug}
+              aria-label={copy.show + " " + p.name}
+            />
+          ))}
+        </div>
       </div>
     </section>
   )

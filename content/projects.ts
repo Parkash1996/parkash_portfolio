@@ -62,6 +62,7 @@ export const featured: Study[] = [
   },
   {
     slug: "indian-big-bazaar",
+    url: "https://indianbigbazzar.com/",
     name: "Indian Big Bazaar",
     category: "WordPress",
     technologies: ["WordPress", "WooCommerce", "Elementor", "ShopLentor"],

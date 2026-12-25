@@ -276,3 +276,17 @@
     display: none;
   }
 }
+@media (max-width: 460px) {
+  .handle {
+    right: -17px;
+  }
+  .handle span {
+    transform: translateX(6px);
+  }
+}
+@container frame (max-width:324px) {
+  .hero-inner {
+    align-content: center;
+    min-height: 60svh;
+  }
+}

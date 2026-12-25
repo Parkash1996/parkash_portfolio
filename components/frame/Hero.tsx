@@ -1,10 +1,11 @@
+import { Resize } from "./Resize"
 import { person, copy } from "@/content/site"
 import { Icon, Dots, Orbit } from "@/components/ui/Icons"
 
 export function Hero() {
   const words = person.headline.split(" ")
   return (
-    <section className="wrap hero">
+    <Resize>
       <div className="browser hero-frame">
         <div className="chrome">
           <Dots />
@@ -64,6 +65,6 @@ export function Hero() {
           {copy.drag}
         </span>
       </div>
-    </section>
+    </Resize>
   )
 }

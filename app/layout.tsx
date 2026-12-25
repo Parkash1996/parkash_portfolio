@@ -2,10 +2,12 @@ import { Fraunces, Hanken_Grotesk } from "next/font/google"
 import { Header } from "@/components/ui/Header"
 import { Contact } from "@/components/sections/Contact"
 import { copy } from "@/content/site"
+import { Shell } from "@/components/motion/Shell"
 import "./globals.css"
 import "./hero.css"
 import "./work.css"
 import "./sections.css"
+import "./motion.css"
 const display = Fraunces({
   subsets: ["latin"],
   style: ["normal", "italic"],
@@ -21,9 +23,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a href="#main" className="skip">
           {copy.skip}
         </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Contact />
+        <Shell>
+          <Header />
+          <main id="main">{children}</main>
+          <Contact />
+        </Shell>
       </body>
     </html>
   )

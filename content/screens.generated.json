@@ -49,5 +49,22 @@
       "height": 844,
       "blur": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBACdASoIABIAPm0skUWkIqGYBABABsSgCdMoMqzcAIHoYEt20ql/IFKAAP73tCl2qBV6RXCxX32xfwZN9/mcrDwZTsTgkHizTnuSGV/4WtbWT/+BN3iDmrg3fWF76CX5qpTg11EMeBRk5TloY46FXcskKsCs8WoHlnSAxk7FhSYZ2N5DmEZp+F/YUUimSE3W5KCN9P9B+QV8f6BKAAAA"
     }
+  },
+  "indian-big-bazaar": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACQAgCdASoMAAgAAUAmJQBOhggH//IoAxKnjDiYAAD+/Uqw8eGg4YHBPCSyjtiTVZ3CoHjqsFSf5ffZtcoF2VJuImxR7tO4j1tUY+sGZxfPGxb9PgzVJYmgdhR9H/qAYpAAAA=="
+    },
+    "full": {
+      "width": 1440,
+      "height": 5000,
+      "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoFABIAPm0skkWkIqGYBABABsSzgE6AEPDmmWxQ/7L2AAD++7T1U98dyBFJ/c6pHPoDX8v7p2bZFVlFRVvdHSgRFwWsSAAA"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoIABIAPm0skUWkIqGYBABABsSxAE6AxVp2wd+vm/5oI/z9gAD++NJ/dvy/cac8grhkbl9qQ5gL9oZgDR8X3JfdJgp/FfqNfdWVIEYkCsEghY5E/fPoj9Qpb6Z72P8fO/tPZrF3EdHZr8AI+hHrvhwv2dwFDl1adpspp8xgx3wAAA=="
+    }
   }
 }
