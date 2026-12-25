@@ -141,11 +141,12 @@ footer h2 {
 }
 .address a {
   display: flex;
+  white-space: nowrap;
   align-items: center;
   min-height: 44px;
   line-height: 1.2;
   letter-spacing: -0.035em;
-  font-size: min(6.1vw, 109px);
+  font-size: min(5.6vw, 99px);
   font-family: var(--font-display);
   font-variation-settings:
     "wght" 350,
@@ -211,7 +212,7 @@ footer :focus-visible {
     display: none;
   }
   .address a {
-    font-size: 6.35vw;
+    font-size: 5.65vw;
   }
 }
 .contact-form {

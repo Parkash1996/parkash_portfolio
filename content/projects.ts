@@ -80,8 +80,8 @@ export type OtherProject = {
   url: string
   summary: string
   company: string
-  role: Unconfirmed
-  technologies: Unconfirmed
+  role: Unconfirmed | string
+  technologies: Unconfirmed | string[]
 }
 const unconfirmed = { needsConfirmation: true } as const
 const group = { company: "JCBL Group", role: unconfirmed, technologies: unconfirmed }

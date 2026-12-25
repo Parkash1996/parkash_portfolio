@@ -22,12 +22,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={display.variable + " " + body.variable}>
       <body>
-        <a href="#main" className="skip">
+        <a tabIndex={0} href="#main" className="skip">
           {copy.skip}
         </a>
         <Shell>
           <Header />
-          <main id="main">{children}</main>
+          <main tabIndex={-1} id="main">
+            {children}
+          </main>
           <Contact />
         </Shell>
       </body>

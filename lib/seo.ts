@@ -6,6 +6,14 @@ export function absolute(path: string) {
   return new URL(path, siteURL).href
 }
 export function meta(path: string, title: string, description: string): Metadata {
+  const images = [
+    {
+      url: absolute((path.startsWith("/work/") ? path : "") + "/opengraph-image"),
+      width: 1200,
+      height: 630,
+      alt: title,
+    },
+  ]
   const label = path === "/" ? title : title + " — " + person.name
   return {
     metadataBase: siteURL,
@@ -14,12 +22,13 @@ export function meta(path: string, title: string, description: string): Metadata
     alternates: { canonical: absolute(path) },
     openGraph: {
       type: "website",
+      images,
       url: absolute(path),
       title: label,
       description,
       siteName: person.name,
     },
-    twitter: { card: "summary_large_image", title: label, description },
+    twitter: { images, card: "summary_large_image", title: label, description },
   }
 }
 const author = {

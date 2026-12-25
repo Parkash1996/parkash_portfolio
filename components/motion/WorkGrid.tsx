@@ -1,6 +1,6 @@
 "use client"
 import { useRef } from "react"
-import { Flip, useGSAP, ScrollTrigger } from "@/lib/gsap"
+import { gsap, media, Flip, useGSAP, ScrollTrigger } from "@/lib/gsap"
 export function WorkGrid({ children, filter }: { children: React.ReactNode; filter: string }) {
   const scope = useRef<HTMLDivElement>(null)
   const previous = useRef<ReturnType<typeof Flip.getState> | null>(null)
@@ -35,7 +35,21 @@ export function WorkGrid({ children, filter }: { children: React.ReactNode; filt
         })
         previous.current = null
       }
+      const holder = scope.current
+      const mm = gsap.matchMedia(holder)
+      mm.add(media, ({ conditions }) => {
+        if (conditions?.reduce) return
+        for (const frame of holder.querySelectorAll("article:not([hidden]) .preview")) {
+          const timeline = gsap.timeline({
+            scrollTrigger: { trigger: frame, start: "top 97%", once: true },
+          })
+          timeline
+            .from(frame, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.76 })
+            .from(frame.querySelector(".screen > *"), { scale: 1.12, duration: 0.85 }, 0)
+        }
+      })
       ScrollTrigger.refresh(true)
+      return () => mm.revert()
     },
     { scope, dependencies: [filter], revertOnUpdate: true },
   )

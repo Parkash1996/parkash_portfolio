@@ -13,6 +13,7 @@ export function Header() {
     <Link
       className={i === 2 ? "button ink" : "text-link"}
       key={href}
+      tabIndex={0}
       href={href}
       aria-current={pathname === href ? "page" : undefined}
       onClick={() => dialog.current?.close()}
@@ -23,7 +24,7 @@ export function Header() {
   ))
   return (
     <header className="wrap header" id="top">
-      <Link className="brand" href="/">
+      <Link tabIndex={0} className="brand" href="/">
         <Flower />
         {person.name}
       </Link>
@@ -45,6 +46,19 @@ export function Header() {
       </button>
       <dialog
         ref={dialog}
+        onKeyDown={(event) => {
+          if (event.key !== "Tab") return
+          const controls = event.currentTarget.querySelectorAll<HTMLElement>("button,a")
+          const first = controls[0],
+            last = controls[controls.length - 1]
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault()
+            last.focus()
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault()
+            first.focus()
+          }
+        }}
         aria-label={copy.menu}
         onClose={() => {
           setOpen(false)
