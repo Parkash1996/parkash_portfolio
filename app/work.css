@@ -288,3 +288,27 @@
     font-size: 12px;
   }
 }
+.tiles {
+  position: absolute;
+  inset: 0;
+}
+.placeholder {
+  position: relative;
+  container-type: inline-size;
+  min-height: 0;
+}
+.placeholder > div {
+  padding: 4cqw 6cqw;
+  border: 1px solid var(--ink);
+  background: white;
+  position: relative;
+  font-size: clamp(13px, 2cqw, 20px);
+}
+.placeholder strong {
+  display: block;
+  margin-bottom: 0.3em;
+  font-size: 7.5cqw;
+}
+.mobile .placeholder strong {
+  font-size: 9cqw;
+}

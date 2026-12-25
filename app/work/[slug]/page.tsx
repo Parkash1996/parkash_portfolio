@@ -18,7 +18,7 @@ export default async function Study({ params }: { params: Promise<{ slug: string
   return (
     <article className="wrap page study">
       <h1>{project.name}</h1>
-      <Preview project={project} />
+      <Preview project={project} eager />
       <div className="details grid-page">
         <section>
           <h2>{copy.overview}</h2>
